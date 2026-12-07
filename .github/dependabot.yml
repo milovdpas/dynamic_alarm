@@ -26,6 +26,23 @@ updates:
       # types — otherwise the types describe APIs absent at run time.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # Expo SDK packages carry the SDK number as their major, and each SDK's
+      # packages are built against each other. One PR per package leaves the
+      # app half on one SDK and half on the next, so they move together, by
+      # hand, in an SDK upgrade with `npx expo install --fix`.
+      - dependency-name: "expo"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "expo-*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@expo/ui"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint-config-expo"
+        update-types: ["version-update:semver-major"]
+      # Each SDK pins one React Native release. React Native is still 0.x, so
+      # Dependabot counts a new release as a minor, and a major-only ignore
+      # would never match. This is how 0.86 -> 0.88 arrived in routine PRs.
+      - dependency-name: "react-native"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: docker
     assignees:
