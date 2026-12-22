@@ -34,7 +34,7 @@
     "i18next": "^26.4.7",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-i18next": "^17.0.20",
+    "react-i18next": "^18.0.3",
     "react-native": "0.88.1",
     "react-native-gesture-handler": "~2.32.0",
     "react-native-reanimated": "4.8.1",
