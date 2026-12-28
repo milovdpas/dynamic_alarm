@@ -295,7 +295,7 @@ rare configuration task, it is the second thing anyone does after the alarm
 works, and burying it behind a row on the home screen said otherwise.
 
 **Every active schedule arms its own next morning.** A schedule is a standing
-commitment, not a mode: weekdays to Tilburg and Saturday climbing are both true
+commitment, not a mode: weekdays to Amsterdam and Saturday climbing are both true
 at once, and making the user switch between them is a way to miss a Saturday.
 Today shows the soonest; the Schedules tab shows each with the time it is armed
 for. The device holds one OS alarm per occurrence, which the existing id scheme
@@ -312,7 +312,7 @@ Tomorrow
 06:53
 Leave home at 07:34
 
-Train 07:52 Oss to Tilburg
+Train 07:52 Utrecht to Amsterdam Zuid
 Arrive 08:27, 3 minutes before you must
 
 [ See the whole journey ]
@@ -341,9 +341,9 @@ tab needs all of them. Everything else the screens need already exists.
 ```
 Schedule
   Your alarm is set for 07:34, Tuesday 18 August
-  When you need to be there   09:00 · Tue Thu Fri   >
-  How you travel              Train · Oss → Tilburg >
-  Your morning                25 min                >
+  When you need to be there   09:00 · Tue Thu Fri         >
+  How you travel              Train · Utrecht → Amsterdam >
+  Your morning                25 min                      >
   [ Work out my options ]
 ```
 

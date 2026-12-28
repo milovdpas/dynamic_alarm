@@ -108,7 +108,7 @@ EOF
 docker compose up -d
 docker compose run --rm --entrypoint certbot certbot certonly --webroot -w /var/www/certbot \
   -d dynamic-alarm-api.milovanderpas.nl \
-  --email vanderpasmilo@gmail.com --agree-tos --no-eff-email
+  --email you@example.com --agree-tos --no-eff-email
 
 # 3. Enable and reload.
 mv conf.d/dynamic-alarm-api.conf.disabled conf.d/dynamic-alarm-api.conf

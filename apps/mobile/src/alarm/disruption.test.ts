@@ -147,7 +147,7 @@ describe('which leg a delay is named after, read live on the phone', () => {
             occurrence([
                 leg({ type: LegType.BIKE, name: undefined, fromName: 'Origin', delaySeconds: 1200 }),
                 leg({ type: LegType.TRAIN, name: 'Intercity 3052', delaySeconds: 1200 }),
-                leg({ type: LegType.WALK, name: undefined, fromName: 'Tilburg', delaySeconds: 1200 }),
+                leg({ type: LegType.WALK, name: undefined, fromName: 'Amsterdam', delaySeconds: 1200 }),
             ]),
         );
 
@@ -335,14 +335,14 @@ describe('a blank service name on its way in', () => {
             minutes: 0,
             service: '  ',
             simulated: false,
-            replacement: { service: '', departureAt: '2026-09-10T06:10:00.000Z', fromName: 'Oss' },
+            replacement: { service: '', departureAt: '2026-09-10T06:10:00.000Z', fromName: 'Utrecht' },
         });
 
         const note = await readRememberedDisruption('thursday');
 
         expect(note?.service).toBeNull();
         expect(note?.replacement?.service).toBeNull();
-        expect(note?.replacement?.fromName).toBe('Oss');
+        expect(note?.replacement?.fromName).toBe('Utrecht');
     });
 
     it('leaves a real name alone', async () => {
