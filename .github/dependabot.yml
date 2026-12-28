@@ -26,6 +26,12 @@ updates:
       # types — otherwise the types describe APIs absent at run time.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # mysql2 3.26.0 made RSA public-key retrieval opt-in; without `ssl` the
+      # first caching_sha2_password login fails. The API stays on ~3.25.0
+      # (which has the GHSA-f763-mv98-7rv9 fix) until that is settled, see
+      # vps_hosting doc 07, sweeps of 2026-12-15 and 12-22.
+      - dependency-name: "mysql2"
+        versions: [">=3.26.0"]
       # Expo SDK packages carry the SDK number as their major, and each SDK's
       # packages are built against each other. One PR per package leaves the
       # app half on one SDK and half on the next, so they move together, by
