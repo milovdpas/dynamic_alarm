@@ -36,7 +36,7 @@ function option(departs: string): WakePlan {
                 {
                     type: LegType.BIKE,
                     fromName: 'Home',
-                    toName: 'Oss',
+                    toName: 'Utrecht Centraal',
                     plannedDeparture: departure,
                     actualDeparture: departure,
                     plannedArrival: departure,
@@ -47,8 +47,8 @@ function option(departs: string): WakePlan {
                 {
                     type: LegType.TRAIN,
                     name: `train ${departs}`,
-                    fromName: 'Oss',
-                    toName: 'Tilburg',
+                    fromName: 'Utrecht Centraal',
+                    toName: 'Amsterdam Zuid',
                     plannedDeparture: departure,
                     actualDeparture: departure,
                     plannedArrival: departure,

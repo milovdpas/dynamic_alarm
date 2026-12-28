@@ -717,9 +717,10 @@ update to it costs one more, and a disruption that merely continues costs
 nothing.
 
 Verified against the live feed, which had 14 active disruptions at the time: an
-occurrence travelling Oss to Tilburg was left alone, the same occurrence pointed
-at a disrupted Utrecht station was promoted and its `nextCheckAt` pulled to now,
-and the third pass left it alone once it had been checked since publication.
+occurrence whose stations were unaffected was left alone, the same occurrence
+pointed at a disrupted Utrecht station was promoted and its `nextCheckAt` pulled
+to now, and the third pass left it alone once it had been checked since
+publication.
 
 ### The push path, and what is not yet proven about it
 
@@ -1455,21 +1456,22 @@ is not a number refuses to start rather than becoming `NaN` and quietly trusting
 nothing.
 
 **Measured against the real deployment on 2026-08-19. The answer is one, and
-the variable stays unset.**
+the variable stays unset.** The public address below is a documentation example
+standing in for the real one.
 
 ```
 socket            ::ffff:172.18.0.2   private, Docker network: this is nginx
-X-Forwarded-For   85.223.68.38        one entry
-hops 1            85.223.68.38        public, and what resolved
+X-Forwarded-For   203.0.113.7         one entry
+hops 1            203.0.113.7         public, and what resolved
 envValue          ""                  unset, so the production default applied
 ```
 
 Then the check that actually settles it, sending `X-Forwarded-For: test`:
 
 ```
-arrived as   "test, 85.223.68.38"     nginx appended the peer it saw
-resolvedIp   85.223.68.38             unchanged
-candidates   [nginx, 85.223.68.38, test]
+arrived as   "test, 203.0.113.7"      nginx appended the peer it saw
+resolvedIp   203.0.113.7              unchanged
+candidates   [nginx, 203.0.113.7, test]
 ```
 
 nginx uses `$proxy_add_x_forwarded_for`, so a caller's value lands on the left of
@@ -1491,12 +1493,13 @@ what resolved is the whole answer in a single call.
 
 ### Bus legs, found by a second household member on 2026-09-09
 
-Oss to Europark 30 in Oosterhout. NS's own planner says Intercity to Breda, then
-Bravo bus 371. This app planned the train to Breda and a walk, because journeys
-are composed from NS station-to-station trips plus a TomTom access leg to the
-nearest served station, and Oosterhout has none. Verified against the live
-providers: nearest station Breda, access leg 100 minutes on foot or 31 by bike,
-and the alarm set for it without a word about the bus.
+A trip to an address in a town without a railway station. NS's own planner says
+Intercity to the nearest city, then a regional bus. This app planned the train to
+that city and a walk, because journeys are composed from NS station-to-station
+trips plus a TomTom access leg to the nearest served station, and the town has
+none. Verified against the live providers: access leg from the nearest station 100
+minutes on foot or 31 by bike, and the alarm set for it without a word about the
+bus.
 
 The premise in PLAN.md that "NS already fronts 9292 data for bus, no 9292
 contract needed" was true only for door-to-door planning by coordinates, which
@@ -1668,7 +1671,7 @@ Reversals and corrections worth remembering. Rationale lives in PLAN.md.
 
 | Date | Decision |
 |---|---|
-| 2026-09-09 | **A fallback that keeps the shape and drops a mode is a silent lie.** Composing door-to-door from rail plus a walk kept every journey planning, and lost every bus without saying so; a 100 minute walk from Breda was scheduled like a 7 minute one. A composed answer needs a bound on what it composes, and a refusal past it. |
+| 2026-09-09 | **A fallback that keeps the shape and drops a mode is a silent lie.** Composing door-to-door from rail plus a walk kept every journey planning, and lost every bus without saying so; a 100 minute walk from the station was scheduled like a 7 minute one. A composed answer needs a bound on what it composes, and a refusal past it. |
 | 2026-09-08 | **A read-modify-write on key-value storage is not atomic, and parallel callers will find that out.** Three mornings armed at once each rewrote the held record and two of them vanished. Anything that edits a stored record goes through a queue; a test that writes concurrently is the only thing that keeps it there. |
 | 2026-09-08 | **Two writers of the same OS state will drift.** The app armed a chain of rings and the overnight push armed one ring, and the difference only showed on a phone, as reminders ringing after the wake time. Anything the OS holds for a morning is written by exactly one function, whoever calls it. |
 | 2026-09-08 | **A push that changes what the phone holds must carry, or find, everything the phone needs to hold it.** The reminder setting lives on the server and in the app's list, and a headless task at 22:00 with no network has neither. It is kept on the held baseline at arming time. |
@@ -1705,7 +1708,7 @@ Reversals and corrections worth remembering. Rationale lives in PLAN.md.
 | 2026-08-18 | **The diagnostics panel keeps only the alarm hardware.** Bundle, API, ring preview, simulation, push and engine each owned their own state and now live in `components/debug/`, taking the screen from 817 lines to 441. What stays is what reads and re-reads one cluster through `refresh`: permissions, native modules, the tone, and the buttons that arm a test alarm. Extracting those would have replaced shared state with a prop list per section, which is the trade that makes a split worse than the file it fixed. |
 | 2026-08-13 | **The traveller picks the train, and what is stored is a position rather than a departure.** The engine takes the latest journey that still arrives on time, which buys the most sleep and is the wrong answer for anyone who wants a seat, the direct train, or some margin. `journeyOffset` counts back from the latest on-time option and is re-applied to whatever NS offers each morning, so a cancellation moves the choice along the list instead of invalidating it. Pinning a departure could not work: the alarm recurs, and an NS `ctxRecon` identifies one trip on one day rather than a standing preference. A morning with fewer options clamps to the earliest rather than refusing to plan, because leaving someone without an alarm over a comfort setting is the worse failure. |
 | 2026-08-13 | **`POST /plan/options` returns a whole `WakePlan` per option, not a list of departures.** The number being chosen between is the wake-up time, and that only exists once the routine and the buffers have been applied; returning departures would make the app redo the engine's arithmetic. One provider call serves all three, so the options cost the same NS budget as a single preview. |
-| 2026-08-13 | **How you reach the station is asked, per end.** Both access legs were computed as walking, silently, which is wrong for the usual Dutch commute: a bike at the home end and a walk at the other. Measured on a real Oss to Tilburg route, cycling to the local station moved the wake time from 06:58 to 07:07 for the same train, and a longer access leg moves it considerably more. Two columns rather than one, because the two ends genuinely differ and the bike is almost always at the home end only. `AccessMode` deliberately offers only WALK and BIKE: driving to a station is a real habit, but the parking time and the walk from the car park are unmodelled, so a car access leg would be optimistic in exactly the direction that makes someone miss a train. |
+| 2026-08-13 | **How you reach the station is asked, per end.** Both access legs were computed as walking, silently, which is wrong for the usual Dutch commute: a bike at the home end and a walk at the other. Measured on a real commute, cycling to the local station moved the wake time from 06:58 to 07:07 for the same train, and a longer access leg moves it considerably more. Two columns rather than one, because the two ends genuinely differ and the bike is almost always at the home end only. `AccessMode` deliberately offers only WALK and BIKE: driving to a station is a real habit, but the parking time and the walk from the car park are unmodelled, so a car access leg would be optimistic in exactly the direction that makes someone miss a train. |
 | 2026-08-13 | **Transport mode is asked rather than assumed.** The onboarding draft hardcoded `PUBLIC_TRANSPORT` and never showed the question, while the engine and both providers had supported car all along. The gap was in the app, not the model. |
 | 2026-08-13 | **The app infers the API address from the Metro host, and refuses to guess otherwise.** The old default, `10.0.2.2:3000`, is the Android *emulator's* alias for the host machine and means nothing on a real phone. `Constants.expoConfig.hostUri` is the machine serving Metro, which during development is the machine running the API, so a development build works on a real device with nothing configured. Outside a dev build there is no Metro host, and `config.apiUrl` is null rather than `localhost`, which on a phone means the phone: every request would fail as a network error pointing at the wifi instead of at the missing configuration. The inferred port can still be wrong, because the API moves off 3000 when it is taken. |
 | 2026-08-13 | **Cleartext HTTP is permitted only while `EXPO_PUBLIC_API_URL` is `http://`.** Development builds already allowed it through the debug manifest Expo generates, which never reaches a release build, so the gap was preview builds, which is where this project verifies anything that matters. `withCleartextDevApi` keys the manifest flag to the configured URL, so the permission exists exactly while it is needed and disappears when the API becomes HTTPS, with nobody having to remember to remove it. |

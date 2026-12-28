@@ -272,8 +272,8 @@ describe('which leg a delay notice is named after', () => {
          */
         await everyLegLate([
             { type: LegType.BIKE, name: undefined, fromName: 'Origin', delaySeconds: 20 * 60 },
-            { type: LegType.TRAIN, name: 'Intercity 3052', fromName: 'Oss', delaySeconds: 20 * 60 },
-            { type: LegType.WALK, name: undefined, fromName: 'Tilburg', delaySeconds: 20 * 60 },
+            { type: LegType.TRAIN, name: 'Intercity 3052', fromName: 'Utrecht', delaySeconds: 20 * 60 },
+            { type: LegType.WALK, name: undefined, fromName: 'Amsterdam', delaySeconds: 20 * 60 },
         ]);
         const sent = recordPushes();
 
@@ -288,7 +288,7 @@ describe('which leg a delay notice is named after', () => {
     it('says nothing when only the walk and the ride are late', async () => {
         await everyLegLate([
             { type: LegType.BIKE, name: undefined, fromName: 'Origin', delaySeconds: 20 * 60 },
-            { type: LegType.TRAIN, name: 'Intercity 3052', fromName: 'Oss', delaySeconds: 0 },
+            { type: LegType.TRAIN, name: 'Intercity 3052', fromName: 'Utrecht', delaySeconds: 0 },
         ]);
         const sent = recordPushes();
 
